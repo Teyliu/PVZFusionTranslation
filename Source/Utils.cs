@@ -80,9 +80,10 @@ public static class Utils
 
     public static Color HexToColor(string hex)
     {
-        var r = int.Parse(hex.TrimStart("#")[..2], System.Globalization.NumberStyles.HexNumber) / 255f;
-        var g = int.Parse(hex.TrimStart("#")[2..4], System.Globalization.NumberStyles.HexNumber) / 255f;
-        var b = int.Parse(hex.TrimStart("#")[4..6], System.Globalization.NumberStyles.HexNumber) / 255f;
+        var s = hex.AsSpan().TrimStart('#');
+        var r = int.Parse(s[..2], System.Globalization.NumberStyles.HexNumber) / 255f;
+        var g = int.Parse(s[2..4], System.Globalization.NumberStyles.HexNumber) / 255f;
+        var b = int.Parse(s[4..6], System.Globalization.NumberStyles.HexNumber) / 255f;
         return new(r, g, b);
     }
 
