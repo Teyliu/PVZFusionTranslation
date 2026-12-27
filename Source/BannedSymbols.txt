@@ -1,0 +1,1 @@
+N:Newtonsoft.Json; Use System.Text.Json instead. BepInEx and MelonLoader have drastically different signatures which would otherwise force use of preprocessors (#if BEPINEX/#if MELONLOADER).

@@ -13,6 +13,7 @@
 		<AssemblyName>PvZ_Fusion_Translator</AssemblyName>
 		<RootNamespace>PvZ_Fusion_Translator</RootNamespace>
 		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<WarningsAsErrors>$(WarningsAsErrors);RS0030</WarningsAsErrors>
 	</PropertyGroup>
     <!-- The copy command for Windows. -->
     <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
@@ -39,12 +40,14 @@
 		<None Remove="Storage_Strings/**" />
 		<None Remove="Storage_Textures/**" />
 		<None Remove="Translation Files/**" />
-        <Content Include="../Paths.local.props*"/>
+        <Content Include="../Paths.local.props*" />
 		<EmbeddedResource Remove="Instantiation/**" />
+        <AdditionalFiles Include="BannedSymbols.txt" />
 		<EmbeddedResource Remove="Storage_Strings/**" />
 		<EmbeddedResource Remove="Storage_Textures/**" />
-        <AdditionalFiles Include="../Paths.local.props*"/>
 		<EmbeddedResource Remove="Translation Files/**" />
+        <AdditionalFiles Include="../Paths.local.props*" />
+        <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" IncludeAssets="compile"/>
 	</ItemGroup>
 	<ItemGroup Condition="'$(Configuration)' == 'BepInEx'">
 		<Reference Include="$(BepInExGamePath)/BepInEx/core/*.dll"/>
