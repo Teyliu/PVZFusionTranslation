@@ -23,11 +23,11 @@ public static class AdvantureMenu_Patch
 
     public static void TranslateAdvantureMenu(AdvantureMenu __instance)
     {
-        var hasSbString = StringStore.TranslationString.ContainsKey(__instance.difficulty.text + "_SB");
+        var hasSbString = StringStore.TranslationString.ContainsKey($"{__instance.difficulty.text}_SB");
 
         __instance.difficulty.text = Utils.RemoveSizeTags(
             hasSbString
-                ? StringStore.TranslateText(__instance.difficulty.text + "_SB")
+                ? StringStore.TranslateText($"{__instance.difficulty.text}_SB")
                 : StringStore.TranslateText(__instance.difficulty.text)
         );
 

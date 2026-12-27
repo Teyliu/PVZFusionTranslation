@@ -50,6 +50,6 @@ public static class TextureStore
         Log.LogInfo("Logging all TextureStore entries.");
 
         foreach (var entry in TextureDict)
-            Log.LogInfo("TextureDict Entry: " + entry.Key + " | " + entry.Value);
+            Log.LogInfo($"TextureDict Entry: {entry.Key} | {entry.Value}");
     }
 }

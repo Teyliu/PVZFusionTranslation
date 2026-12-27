@@ -17,8 +17,8 @@ public static class CanvasUpUI_Patch
                .FirstOrDefault(x => x.Value == text.text || x.Value.Replace("\n", "") == text.text)
                .Key;
 
-            text.text = StringStore.TranslationString.ContainsKey(originalKey + "_MG")
-                ? StringStore.TranslateText(originalKey + "_MG")
+            text.text = StringStore.TranslationString.ContainsKey($"{originalKey}_MG")
+                ? StringStore.TranslateText($"{originalKey}_MG")
                 : StringStore.TranslateText(text.text);
 
             if (text.gameObject.name.Contains("LevelName"))

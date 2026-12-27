@@ -24,14 +24,14 @@ public static class Utils
         {
             ImageConversion.LoadImage(ogTexture, textureData);
 
-            Log.LogDebug("OK! Replaced Texture " + ogTexture.name);
+            Log.LogDebug($"OK! Replaced Texture {ogTexture.name}");
 
-            ogTexture.name = "replaced_" + ogTexture.name;
+            ogTexture.name = $"replaced_{ogTexture.name}";
             return true;
         }
         catch (Exception ex)
         {
-            Log.LogError("Failed to replace texture: " + ogTexture.name);
+            Log.LogError($"Failed to replace texture: {ogTexture.name}");
             Log.LogError(ex.ToString());
         }
 

@@ -34,8 +34,8 @@ public static class RhythmGameManager_Patch
 
         var originalKey = StringStore.TranslationString.FirstOrDefault(x => x.Value == txt.text).Key;
 
-        txt.text = StringStore.TranslationString.ContainsKey(originalKey + "_RG")
-            ? StringStore.TranslateText(originalKey + "_RG")
+        txt.text = StringStore.TranslationString.ContainsKey($"{originalKey}_RG")
+            ? StringStore.TranslateText($"{originalKey}_RG")
             : StringStore.TranslateText(txt.text);
 
         txt.autoSizeTextContainer = false;

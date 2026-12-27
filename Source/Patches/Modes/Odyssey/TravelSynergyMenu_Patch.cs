@@ -46,11 +46,11 @@ public static class SynergyNode_Patch
                     TranslateSegment(colorMatch.Groups[2].Value) +
                     colorMatch.Groups[3].Value;
             else
-                translatedDescription += TranslateSegment(match.Value) + "\n";
+                translatedDescription += $"{TranslateSegment(match.Value)}\n";
         }
 
         __instance.synergyTitle.text =
-            "<size=95%>" + StringStore.TranslateColorText(title) + "\n" + translatedDescription;
+            $"<size=95%>{StringStore.TranslateColorText(title)}\n{translatedDescription}";
     }
 
     public static string TranslateSegment(string text)
@@ -65,9 +65,9 @@ public static class SynergyNode_Patch
             var lines = part.Split('\n');
 
             if (lines.Length > 1)
-                temp = StringStore.TranslateText(lines[0]) + "\n" + StringStore.TranslateText(lines[1]);
+                temp = $"{StringStore.TranslateText(lines[0])}\n{StringStore.TranslateText(lines[1])}";
 
-            res += temp + "\n";
+            res += $"{temp}\n";
         }
 
         return res[..^1];
@@ -80,7 +80,7 @@ public static class SynergyNode_Patch
         var lines = originalText.Split('\n');
 
         for (var i = 0; i < lines.Length; i += 2)
-            results.Add(i + 1 < lines.Length ? lines[i] + "\n" + lines[i + 1] : lines[i]);
+            results.Add(i + 1 < lines.Length ? $"{lines[i]}\n{lines[i + 1]}" : lines[i]);
 
         return results;
     }

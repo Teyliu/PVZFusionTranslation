@@ -22,8 +22,8 @@ public static class MultipleChoiceMenu_Patch
         foreach (var txt in __instance.GetComponentsInChildren<TheButton>()
            .SelectMany(button => button.GetComponentsInChildren<TextMeshProUGUI>()))
         {
-            txt.text = StringStore.TranslationString.ContainsKey(txt.text + "_MC")
-                ? StringStore.TranslateText(txt.text + "_MC")
+            txt.text = StringStore.TranslationString.ContainsKey($"{txt.text}_MC")
+                ? StringStore.TranslateText($"{txt.text}_MC")
                 : StringStore.TranslateText(txt.text);
 
             txt.font = FontAsset;
@@ -39,8 +39,8 @@ public static class MultipleChoiceMenu_Patch
         else if (Utils.GetPlantNameFromAlmanac(txt.text) != "")
             txt.text = Utils.GetPlantNameFromAlmanac(txt.text);
         else
-            txt.text = StringStore.TranslationString.ContainsKey(txt.text + "_MC")
-                ? StringStore.TranslateText(txt.text + "_MC")
+            txt.text = StringStore.TranslationString.ContainsKey($"{txt.text}_MC")
+                ? StringStore.TranslateText($"{txt.text}_MC")
                 : StringStore.TranslateText(txt.text);
     }
 }

@@ -37,14 +37,14 @@ internal static class AudioStore
                .Select(file => AudioImportLibAPI.LoadAudioClip(file)))
             {
                 AudioClips.Add(clip.name, clip);
-                Log.LogInfo("Added Override: " + clip.name);
+                Log.LogInfo($"Added Override: {clip.name}");
             }
         else
         {
             var clip = AudioImportLibAPI.LoadAudioClip(ovrClip);
             AudioClips.Add(clip.name, clip);
             s_overrideEnabled = true;
-            Log.LogInfo("Added Override: " + clip.name);
+            Log.LogInfo($"Added Override: {clip.name}");
         }
 #if MELONLOADER
         var audioSourceType = typeof(AudioSource);

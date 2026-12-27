@@ -113,7 +113,7 @@ public static class RuntimeNodeUI_Patch
     }
 
     public static string TranslateCodeText(string originalText) =>
-        StringStore.TranslationString.ContainsKey(originalText + "_code")
-            ? StringStore.TranslateText(originalText + "_code")
+        StringStore.TranslationString.ContainsKey($"{originalText}_code")
+            ? StringStore.TranslateText($"{originalText}_code")
             : StringStore.TranslateText(originalText);
 }

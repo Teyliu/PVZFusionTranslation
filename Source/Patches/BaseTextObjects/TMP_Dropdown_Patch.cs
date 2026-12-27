@@ -14,8 +14,8 @@ public static class TMP_Dropdown_Patch
         {
             var txt = __instance.captionText;
 
-            txt.text = StringStore.TranslationString.ContainsKey(txt.text + "_code")
-                ? StringStore.TranslateText(txt.text + "_code")
+            txt.text = StringStore.TranslationString.ContainsKey($"{txt.text}_code")
+                ? StringStore.TranslateText($"{txt.text}_code")
                 : StringStore.TranslateText(txt.text);
         }
 
@@ -23,8 +23,8 @@ public static class TMP_Dropdown_Patch
         {
             var txt = __instance.itemText;
 
-            txt.text = StringStore.TranslationString.ContainsKey(txt.text + "_code")
-                ? StringStore.TranslateText(txt.text + "_code")
+            txt.text = StringStore.TranslationString.ContainsKey($"{txt.text}_code")
+                ? StringStore.TranslateText($"{txt.text}_code")
                 : StringStore.TranslateText(txt.text);
         }
 
@@ -32,8 +32,8 @@ public static class TMP_Dropdown_Patch
         {
             var txt = dropdownItem.text;
 
-            txt.text = StringStore.TranslationString.ContainsKey(txt.text + "_code")
-                ? StringStore.TranslateText(txt.text + "_code")
+            txt.text = StringStore.TranslationString.ContainsKey($"{txt.text}_code")
+                ? StringStore.TranslateText($"{txt.text}_code")
                 : StringStore.TranslateText(txt.text);
         }
     }
@@ -42,8 +42,8 @@ public static class TMP_Dropdown_Patch
     public static void CreateDropdownList(TMP_Dropdown __instance)
     {
         foreach (var txt in __instance.GetComponentsInChildren<TMP_Text>(true))
-            txt.text = StringStore.TranslationString.ContainsKey(txt.text + "_code")
-                ? StringStore.TranslateText(txt.text + "_code")
+            txt.text = StringStore.TranslationString.ContainsKey($"{txt.text}_code")
+                ? StringStore.TranslateText($"{txt.text}_code")
                 : StringStore.TranslateText(txt.text);
     }
 }

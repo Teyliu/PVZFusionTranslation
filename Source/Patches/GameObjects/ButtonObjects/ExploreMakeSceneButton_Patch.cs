@@ -9,8 +9,8 @@ public class ExploreMakeSceneButton_Patch
     [HarmonyPostfix, HarmonyPatch(nameof(ExploreMakeSceneButton.Start))]
     public static void Start(ExploreMakeSceneButton __instance)
     {
-        __instance.sceneText.text = StringStore.TranslationString.ContainsKey(__instance.sceneText.text + "_FS")
-            ? StringStore.TranslateText(__instance.sceneText.text + "_FS")
+        __instance.sceneText.text = StringStore.TranslationString.ContainsKey($"{__instance.sceneText.text}_FS")
+            ? StringStore.TranslateText($"{__instance.sceneText.text}_FS")
             : StringStore.TranslateText(__instance.sceneText.text);
 
         __instance.sceneText.font = FontStore.LoadTMPFont(Utils.Language.ToString());

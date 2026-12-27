@@ -53,8 +53,8 @@ public static class InGameUI_Patch
             }
             else
             {
-                text.text = StringStore.TranslationString.ContainsKey(text.text + "_MG")
-                    ? StringStore.TranslateText(text.text + "_MG")
+                text.text = StringStore.TranslationString.ContainsKey($"{text.text}_MG")
+                    ? StringStore.TranslateText($"{text.text}_MG")
                     : StringStore.TranslateText(text.text);
 
                 text.text = text.text.Replace("\n", " ");

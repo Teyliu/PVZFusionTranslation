@@ -17,8 +17,8 @@ public static class IZBottomMenu_Patch
 
             if (new Regex(@"([^\s]+)，推荐难度：(\d+)").IsMatch(text.text))
             {
-                var customName = StringStore.TranslationString.ContainsKey(parts[0] + "_IZ")
-                    ? parts[0] + "_IZ"
+                var customName = StringStore.TranslationString.ContainsKey($"{parts[0]}_IZ")
+                    ? $"{parts[0]}_IZ"
                     : parts[0];
 
                 text.text = string.Format(fStr, StringStore.TranslateText(customName), parts[1]);

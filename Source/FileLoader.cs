@@ -20,7 +20,7 @@ internal static class FileLoader
     public static string GetAssetDir(AssetType assetType, Utils.LanguageEnum? language = null)
     {
         var languagePath = language.HasValue
-            ? "Localization" + Path.DirectorySeparatorChar + language
+            ? $"Localization{Path.DirectorySeparatorChar}{language}"
             : string.Empty;
 
         return Path.Combine(Core.ModDirectory, languagePath, assetType.ToString());
@@ -226,7 +226,7 @@ internal static class FileLoader
                     StringStore.StringsDict[fileName] = filepath;
 
                     if (ModFeatures.IsDebug)
-                        Log.LogInfo("Loading File : " + filepath);
+                        Log.LogInfo($"Loading File : {filepath}");
 
                     var jsonString = File.ReadAllText(filepath);
 
@@ -278,7 +278,7 @@ internal static class FileLoader
             catch (Exception e)
             {
                 Log.LogError("Error loading string.");
-                Log.LogError(e.GetType() + " " + e.Message);
+                Log.LogError($"{e.GetType()} {e.Message}");
             }
         }
 
@@ -548,12 +548,12 @@ internal static class FileLoader
                .Where(
                     p => (!p.Contains("[Custom Textures]", StringComparison.OrdinalIgnoreCase) ||
                             !Core.Instance.ConfigDefaultTextures.Value) &&
-                        (localToc.ContainsKey(p.Replace(basePath + "\\", "").Replace("\\", "/")) ||
+                        (localToc.ContainsKey(p.Replace($"{basePath}\\", "").Replace("\\", "/")) ||
                             SerializeWithIndentation(localToc) == "{}")
                 ))
             {
                 if (ModFeatures.IsDebug)
-                    Log.LogDebug("Loading File : " + path);
+                    Log.LogDebug($"Loading File : {path}");
 
                 var imageData = File.ReadAllBytes(path);
                 _ = Utils.LoadImage(imageData);
@@ -564,7 +564,7 @@ internal static class FileLoader
         catch (Exception e)
         {
             Log.LogError("Error loading Texture.");
-            Log.LogError(e.GetType() + " " + e.Message);
+            Log.LogError($"{e.GetType()} {e.Message}");
         }
     }
 
@@ -651,12 +651,12 @@ internal static class FileLoader
                .Where(
                     p => (!p.Contains("[Custom Textures]", StringComparison.OrdinalIgnoreCase) ||
                             !Core.Instance.ConfigDefaultTextures.Value) &&
-                        (localToc.ContainsKey(p.Replace(basePath + "\\", "").Replace("\\", "/")) ||
+                        (localToc.ContainsKey(p.Replace($"{basePath}\\", "").Replace("\\", "/")) ||
                             SerializeWithIndentation(localToc) == "{}")
                 ))
             {
                 if (ModFeatures.IsDebug)
-                    Log.LogDebug("Loading File (Sprite): " + path);
+                    Log.LogDebug($"Loading File (Sprite): {path}");
 
                 var imageData = File.ReadAllBytes(path);
                 _ = Utils.LoadImage(imageData);
@@ -667,7 +667,7 @@ internal static class FileLoader
         catch (Exception e)
         {
             Log.LogError("Error loading Texture.");
-            Log.LogError(e.GetType() + " " + e.Message);
+            Log.LogError($"{e.GetType()} {e.Message}");
         }
     }
 
@@ -762,7 +762,7 @@ internal static class FileLoader
                 SearchOption.AllDirectories
             ))
             {
-                if (!localToc.ContainsKey(filepath.Replace(basePath + "\\", "").Replace("\\", "/")) &&
+                if (!localToc.ContainsKey(filepath.Replace($"{basePath}\\", "").Replace("\\", "/")) &&
                     SerializeWithIndentation(localToc) != "{}")
                     continue;
 
@@ -775,7 +775,7 @@ internal static class FileLoader
         catch (Exception e)
         {
             Log.LogError("Error loading Texture.");
-            Log.LogError(e.GetType() + " " + e.Message);
+            Log.LogError($"{e.GetType()} {e.Message}");
         }
     }
 
@@ -856,7 +856,7 @@ internal static class FileLoader
 
             foreach (var filepath in Directory.EnumerateFiles(texturePackDir, "*.png", SearchOption.AllDirectories))
             {
-                if (!localToc.ContainsKey(filepath.Replace(basePath + "\\", "").Replace("\\", "/")) &&
+                if (!localToc.ContainsKey(filepath.Replace($"{basePath}\\", "").Replace("\\", "/")) &&
                     SerializeWithIndentation(localToc) != "{}")
                     continue;
 
@@ -869,7 +869,7 @@ internal static class FileLoader
         catch (Exception e)
         {
             Log.LogError("Error loading Texture.");
-            Log.LogError(e.GetType() + " " + e.Message);
+            Log.LogError($"{e.GetType()} {e.Message}");
         }
     }
 

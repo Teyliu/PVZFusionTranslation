@@ -69,7 +69,7 @@ public static class AlmanacBuffMenu_Patch
         var buffFStr = StringStore.TranslationStringRegex.GetValueOrDefault("BUFF_NAME_FORMAT", "{0}: {1}");
 
         var fBuffDesc = string.Format(buffFStr, buffData.Item1, buffData.Item3);
-        __instance.buffDescription.text = buffData.Item4 ? fBuffDesc + "\n\n" : buffData.Item3 + "\n\n";
+        __instance.buffDescription.text = buffData.Item4 ? $"{fBuffDesc}\n\n" : $"{buffData.Item3}\n\n";
         __instance.buffDescription.font = FontStore.LoadTMPFont(Utils.Language.ToString());
 
         var colorHex = StringStore.TranslationString.ContainsKey("MOD_ALMANAC_COL")

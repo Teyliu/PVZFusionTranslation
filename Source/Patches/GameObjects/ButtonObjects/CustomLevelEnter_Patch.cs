@@ -15,8 +15,8 @@ public static class CustomLevelEnter_Patch
         {
             var originalKey = StringStore.TranslationString.FirstOrDefault(x => x.Value == txt.text).Key;
 
-            txt.text = StringStore.TranslationString.ContainsKey(originalKey + "_IZ")
-                ? StringStore.TranslateText(originalKey + "_IZ")
+            txt.text = StringStore.TranslationString.ContainsKey($"{originalKey}_IZ")
+                ? StringStore.TranslateText($"{originalKey}_IZ")
                 : StringStore.TranslateText(txt.text);
 
             txt.font = fontAsset;

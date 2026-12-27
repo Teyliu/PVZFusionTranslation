@@ -284,10 +284,10 @@ public static class InGameText_Patch
                     [Utils.GetPlantNameFromAlmanac(shortMatch.Groups[1].Value), shortMatch.Groups[2].Value]
                 );
 
-                plantRes += shortRes + " ";
+                plantRes += $"{shortRes} ";
             }
 
-            res = StringStore.TranslateText("当前全部基础植物：" + plantRes);
+            res = StringStore.TranslateText($"当前全部基础植物：{plantRes}");
         }
 
         return res;

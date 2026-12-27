@@ -15,8 +15,8 @@ public static class Advanture_Btn_Patch
         {
             var originalKey = StringStore.TranslationString.FirstOrDefault(x => x.Value == txt.text).Key;
 
-            txt.text = StringStore.TranslationString.ContainsKey(originalKey + "_MG")
-                ? StringStore.TranslateText(originalKey + "_MG")
+            txt.text = StringStore.TranslationString.ContainsKey($"{originalKey}_MG")
+                ? StringStore.TranslateText($"{originalKey}_MG")
                 : StringStore.TranslateText(txt.text);
 
             txt.font = fontAsset;

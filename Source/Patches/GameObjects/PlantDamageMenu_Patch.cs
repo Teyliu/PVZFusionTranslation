@@ -14,8 +14,8 @@ public static class PlantDamageMenu_Patch
         {
             var originalKey = StringStore.TranslationString.FirstOrDefault(x => x.Value == text.text).Key;
 
-            text.text = StringStore.TranslationString.ContainsKey(originalKey + "_RM")
-                ? StringStore.TranslateText(originalKey + "_RM")
+            text.text = StringStore.TranslationString.ContainsKey($"{originalKey}_RM")
+                ? StringStore.TranslateText($"{originalKey}_RM")
                 : StringStore.TranslateText(text.text);
 
             text.font = fontAsset;
@@ -31,8 +31,8 @@ public static class PlantDamageMenu_Patch
         {
             var originalKey = StringStore.TranslationString.FirstOrDefault(x => x.Value == text.text).Key;
 
-            text.text = StringStore.TranslationString.ContainsKey(originalKey + "_RM")
-                ? StringStore.TranslateText(originalKey + "_RM")
+            text.text = StringStore.TranslationString.ContainsKey($"{originalKey}_RM")
+                ? StringStore.TranslateText($"{originalKey}_RM")
                 : StringStore.TranslateText(text.text);
 
             text.font = fontAsset;

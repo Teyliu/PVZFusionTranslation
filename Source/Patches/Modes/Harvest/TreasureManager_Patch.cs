@@ -19,7 +19,7 @@ public static class TreasureManager_Patch
                 continue;
 
             txt.text = StringStore.TranslateText(txt.text);
-            txt.name = txt.text + "_EVACUATE";
+            txt.name = $"{txt.text}_EVACUATE";
             txt.font = fontAsset;
         }
     }

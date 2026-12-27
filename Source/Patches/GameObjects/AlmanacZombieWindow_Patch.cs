@@ -47,8 +47,8 @@ public static class AlmanacZombieWindow_Patch
                     StringStore.TranslationStringRegex.GetValueOrDefault("出怪等级: (\\d+)\n出怪权重: (\\d+)");
 
                 if (spawnInfoFormat != null)
-                    spawnInfo = string.Format(spawnInfoFormat, [zombieData.summonLevel, zombieData.summonWeight]) +
-                        "\n\n";
+                    spawnInfo =
+                        $"{string.Format(spawnInfoFormat, [zombieData.summonLevel, zombieData.summonWeight])}\n\n";
 
                 __instance.showedZombieIntroduce.text =
                     $"""

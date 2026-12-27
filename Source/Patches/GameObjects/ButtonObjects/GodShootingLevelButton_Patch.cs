@@ -15,8 +15,8 @@ public static class GodShootingLevelButton_Patch
         {
             var originalKey = StringStore.TranslationString.FirstOrDefault(x => x.Value == txt.text).Key;
 
-            txt.text = StringStore.TranslationString.ContainsKey(originalKey + "_GS")
-                ? StringStore.TranslateText(originalKey + "_GS")
+            txt.text = StringStore.TranslationString.ContainsKey($"{originalKey}_GS")
+                ? StringStore.TranslateText($"{originalKey}_GS")
                 : StringStore.TranslateText(txt.text);
 
             txt.font = fontAsset;

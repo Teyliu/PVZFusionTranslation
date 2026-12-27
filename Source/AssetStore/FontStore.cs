@@ -62,22 +62,22 @@ public static class FontStore
             if (FontAssetDictSecondary.TryGetValue(lang, out var value))
             {
                 FontAssetDict[lang].fallbackFontAssetTable.Add(value);
-                Log.LogInfo("Fallback font for language '" + lang + "' added");
+                Log.LogInfo($"Fallback font for language '{lang}' added");
                 continue;
             }
 
-            if (FontAssetDictSecondary.TryGetValue(lang + "_almanac", out var valueAlmanac))
+            if (FontAssetDictSecondary.TryGetValue($"{lang}_almanac", out var valueAlmanac))
             {
                 FontAssetDict[lang].fallbackFontAssetTable.Add(valueAlmanac);
-                Log.LogInfo("Fallback font for language '" + lang + "' added");
+                Log.LogInfo($"Fallback font for language '{lang}' added");
                 continue;
             }
 
-            if (!FontAssetDictSecondary.TryGetValue(lang + "_fallback", out var valueFallback))
+            if (!FontAssetDictSecondary.TryGetValue($"{lang}_fallback", out var valueFallback))
                 continue;
 
             FontAssetDict[lang].fallbackFontAssetTable.Add(valueFallback);
-            Log.LogInfo("Fallback font for language '" + lang + "' added");
+            Log.LogInfo($"Fallback font for language '{lang}' added");
         }
     }
 
@@ -105,7 +105,7 @@ public static class FontStore
 
     public static TMP_FontAsset LoadTMPFontAlmanac(string language) =>
         FontAssetDictSecondary.TryGetValue(language.ToLower(), out var first) ? first :
-        FontAssetDictSecondary.TryGetValue(language.ToLower() + "_almanac", out var second) ? second :
+        FontAssetDictSecondary.TryGetValue($"{language.ToLower()}_almanac", out var second) ? second :
         FontAssetDict.GetValueOrDefault("english");
 
     public static void Reload()
