@@ -1,6 +1,5 @@
 ﻿#if false
 using HarmonyLib;
-using Newtonsoft.Json;
 using PvZ_Fusion_Translator.AssetStore;
 using static PvZ_Fusion_Translator.FileLoader;
 using static PvZ_Fusion_Translator.Patches.Managers.AlmanacPlantBank_Patch;
@@ -27,7 +26,8 @@ public static class AchievementClip_Patch
         Dictionary<Achievement, AchievementObject> achievementsTexts =
             new Dictionary<Achievement, AchievementObject>();
 
-        achievementsTexts = JsonConvert.DeserializeObject<Dictionary<Achievement, AchievementObject>>(json);
+        achievementsTexts =
+            System.Text.Json.JsonSerializer.Deserialize<Dictionary<Achievement, AchievementObject>>(json);
 
         TextMeshProUGUI text1 = __instance.introduce.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI text2 = __instance.introduce.transform.GetChild(2).GetComponent<TextMeshProUGUI>();

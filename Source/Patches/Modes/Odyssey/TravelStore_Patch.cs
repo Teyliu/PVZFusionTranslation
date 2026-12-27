@@ -15,7 +15,7 @@ public static class TravelStore_Patch
     [HarmonyPatch(nameof(TravelStore.RefreshBuff)), HarmonyPostfix]
     private static void RefreshBuff(TravelStore __instance) => TranslateStoreText(__instance);
 
-    [HarmonyPatch(nameof(TravelStore.SelectBuff)), HarmonyPostfix]
+    [HarmonyPatch(nameof(TravelStore.SelectBuff), typeof(TravelStoreWindow)), HarmonyPostfix]
     private static void SelectBuff(TravelStore __instance, ref TravelStoreWindow window)
     {
         TranslateStoreText(__instance);

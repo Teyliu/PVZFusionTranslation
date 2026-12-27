@@ -142,7 +142,7 @@ public static class TravelMgr_Patch
 
         DumpTravelBuffs();
 
-        var travelBuffs = Newtonsoft.Json.JsonConvert.DeserializeObject<TravelBuffSet>(travelBuffsContent);
+        var travelBuffs = System.Text.Json.JsonSerializer.Deserialize<TravelBuffSet>(travelBuffsContent);
         TranslatedTravelBuffs = travelBuffs;
         TravelBuffString.Clear();
 

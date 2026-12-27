@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using Newtonsoft.Json;
 using PvZ_Fusion_Translator.AssetStore;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -97,10 +96,8 @@ public static class CustomLevelMenu_Patch
         );
 
         if (levelDataString != null)
-        {
-            var levelDataJson = JsonConvert.DeserializeObject<Dictionary<string, TranslatedLevelData>>(levelDataString);
-            return levelDataJson;
-        }
+            return System.Text.Json.JsonSerializer
+               .Deserialize<Dictionary<string, TranslatedLevelData>>(levelDataString);
 
         new CancellationTokenSource().Cancel();
         return null;
@@ -149,8 +146,9 @@ public static class CustomLevelMenu_Patch
         }
 
         var levelDataString = File.ReadAllText(assetDir);
-        var levelDataJson = JsonConvert.DeserializeObject<Dictionary<string, TranslatedLevelData>>(levelDataString);
-        TranslatedLevelData = levelDataJson;
+
+        TranslatedLevelData =
+            System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, TranslatedLevelData>>(levelDataString);
     }
 }
 

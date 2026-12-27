@@ -20,7 +20,7 @@ public static class LevelManager_Patch
     public static void ExportLevelStrings(SerializedLevelData serializedLevelData)
     {
         var levelDataString = JsonUtility.ToJson(serializedLevelData);
-        var referenceLevelData = Newtonsoft.Json.JsonConvert.DeserializeObject<ReferenceLevelData>(levelDataString);
+        var referenceLevelData = JsonSerializer.Deserialize<ReferenceLevelData>(levelDataString);
         var eventNodeGraph = serializedLevelData.eventNodeGraph;
         eventNodeGraph.BuildCache();
 

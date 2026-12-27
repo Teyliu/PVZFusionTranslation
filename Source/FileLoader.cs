@@ -1,5 +1,4 @@
 ﻿using Il2CppInterop.Runtime.InteropTypes.Arrays;
-using Newtonsoft.Json;
 using PvZ_Fusion_Translator.AssetStore;
 using PvZ_Fusion_Translator.Patches.GameObjects;
 using PvZ_Fusion_Translator.Patches.GameObjects.MinorObjects;
@@ -287,8 +286,7 @@ internal static class FileLoader
 
     internal static void LoadTranslationStrings(string content)
     {
-        var dictionary =
-            System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(content);
+        var dictionary = JsonSerializer.Deserialize<Dictionary<string, string>>(content);
 
         foreach (var (key, value) in dictionary)
             StringStore.TranslationString[key] = value;
@@ -296,8 +294,7 @@ internal static class FileLoader
 
     internal static void LoadTranslationRegexs(string content)
     {
-        var dictionary =
-            System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(content);
+        var dictionary = JsonSerializer.Deserialize<Dictionary<string, string>>(content);
 
         foreach (var (key, value) in dictionary)
             StringStore.TranslationStringRegex[key] = value;
@@ -308,7 +305,7 @@ internal static class FileLoader
     internal static void LoadCustomLevelStrings(string content)
     {
         var dictionary =
-            System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(content);
+            JsonSerializer.Deserialize<Dictionary<string, string>>(content);
 
         foreach (var (key, value) in dictionary)
             StringStore.CustomLevelString[key] = value;
@@ -317,7 +314,7 @@ internal static class FileLoader
     internal static void LoadCustomLevelRegexs(string content)
     {
         var dictionary =
-            System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(content);
+            JsonSerializer.Deserialize<Dictionary<string, string>>(content);
 
         foreach (var (key, value) in dictionary)
             StringStore.CustomLevelStringRegex[key] = value;
@@ -327,7 +324,7 @@ internal static class FileLoader
     {
         var (izLevelData, _) = DumpIZStrings();
 
-        var izTranslatedTips = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(content);
+        var izTranslatedTips = JsonSerializer.Deserialize<Dictionary<string, string>>(content);
 
         foreach (var level in izLevelData)
         {
@@ -350,7 +347,7 @@ internal static class FileLoader
     {
         var (fusionShowcaseData, _) = DumpFSStrings();
 
-        var fsTranslatedTips = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(content);
+        var fsTranslatedTips = JsonSerializer.Deserialize<Dictionary<string, string>>(content);
 
         foreach (var level in fusionShowcaseData)
         {
@@ -373,7 +370,7 @@ internal static class FileLoader
     {
         var (detailStringsData, _) = DumpDetailStrings();
 
-        var translatedDetailStrings = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(content);
+        var translatedDetailStrings = JsonSerializer.Deserialize<Dictionary<string, string>>(content);
         AlmanacSelectMenu_Patch.DetailStrings = translatedDetailStrings;
 
         foreach (var detailString in detailStringsData.details)
@@ -484,7 +481,7 @@ internal static class FileLoader
                 File.WriteAllText(localTocDir, "{}");
 
             var localTocContent = File.ReadAllText(localTocDir);
-            var localToc = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(localTocContent);
+            var localToc = JsonSerializer.Deserialize<Dictionary<string, string>>(localTocContent);
 
             var basePath = Core.ModDirectory;
 
@@ -498,7 +495,7 @@ internal static class FileLoader
                 if (textureTocRequest != null)
                 {
                     var textureToc =
-                        JsonConvert.DeserializeObject<Dictionary<string, string>>(textureTocRequest);
+                        JsonSerializer.Deserialize<Dictionary<string, string>>(textureTocRequest);
 
                     List<string> toDownload = new();
 
@@ -585,7 +582,7 @@ internal static class FileLoader
                 File.WriteAllText(localTocDir, "{}");
 
             var localTocContent = File.ReadAllText(localTocDir);
-            var localToc = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(localTocContent);
+            var localToc = JsonSerializer.Deserialize<Dictionary<string, string>>(localTocContent);
 
             var basePath = Core.ModDirectory;
 
@@ -599,7 +596,7 @@ internal static class FileLoader
                 if (textureTocRequest != null)
                 {
                     var textureToc =
-                        JsonConvert.DeserializeObject<Dictionary<string, string>>(textureTocRequest);
+                        JsonSerializer.Deserialize<Dictionary<string, string>>(textureTocRequest);
 
                     List<string> toDownload = new();
 
@@ -694,7 +691,7 @@ internal static class FileLoader
                 File.WriteAllText(localTocDir, "{}");
 
             var localTocContent = File.ReadAllText(localTocDir);
-            var localToc = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(localTocContent);
+            var localToc = JsonSerializer.Deserialize<Dictionary<string, string>>(localTocContent);
 
             var basePath = Core.ModDirectory;
 
@@ -708,7 +705,7 @@ internal static class FileLoader
                 if (textureTocRequest != null)
                 {
                     var textureToc =
-                        JsonConvert.DeserializeObject<Dictionary<string, string>>(textureTocRequest);
+                        JsonSerializer.Deserialize<Dictionary<string, string>>(textureTocRequest);
 
                     List<string> toDownload = new();
 
@@ -795,7 +792,7 @@ internal static class FileLoader
                 File.WriteAllText(localTocDir, "{}");
 
             var localTocContent = File.ReadAllText(localTocDir);
-            var localToc = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(localTocContent);
+            var localToc = JsonSerializer.Deserialize<Dictionary<string, string>>(localTocContent);
 
             var basePath = Core.ModDirectory;
 
@@ -809,7 +806,7 @@ internal static class FileLoader
                 if (textureTocRequest != null)
                 {
                     var textureToc =
-                        JsonConvert.DeserializeObject<Dictionary<string, string>>(textureTocRequest);
+                        JsonSerializer.Deserialize<Dictionary<string, string>>(textureTocRequest);
 
                     List<string> toDownload = new();
 
@@ -882,19 +879,19 @@ internal static class FileLoader
 
         // save regexs
 
-        var translationStringRegex = SerializeWithIndentation(StringStore.TranslationStringRegex, 2);
+        var translationStringRegex = SerializeWithIndentation(StringStore.TranslationStringRegex);
 
         File.WriteAllText(Path.Combine(stringDir, "translation_regexs.json"), translationStringRegex);
 
         // save strings
 
-        var translationString = SerializeWithIndentation(StringStore.TranslationString, 2);
+        var translationString = SerializeWithIndentation(StringStore.TranslationString);
 
         File.WriteAllText(Path.Combine(stringDir, "translation_strings.json"), translationString);
 
         // save iz tips
 
-        var izTipCollectionString = SerializeWithIndentation(StringStore.IZLevelTipDictionary, 1, '	');
+        var izTipCollectionString = SerializeWithIndentation(StringStore.IZLevelTipDictionary);
 
         File.WriteAllText(Path.Combine(stringDir, "tips_iz.json"), izTipCollectionString);
 
@@ -913,7 +910,7 @@ internal static class FileLoader
 
         //if(Patches.Modes.Abyss.AbyssBuffMenu_Patch.abyssBuffData != new Dictionary<string, string>())
         //{
-        //	string abyssBuffData = SerializeWithIndentation(Patches.Modes.Abyss.AbyssBuffMenu_Patch.abyssBuffData, 2);
+        //	string abyssBuffData = SerializeWithIndentation(Patches.Modes.Abyss.AbyssBuffMenu_Patch.abyssBuffData);
         //	File.WriteAllText(Path.Combine(stringDir, "abyss_buffs.json"), abyssBuffData);
         //}
 
@@ -941,22 +938,8 @@ internal static class FileLoader
         File.WriteAllText(Path.Combine(almanacDir, "DetailStringsTranslate.json"), detailStrings);
     }
 
-    public static string SerializeWithIndentation<T>(T value, int size = 4, char indentChar = ' ')
-    {
-        var stringWriter = new StringWriter();
-
-        using (JsonTextWriter writer = new(stringWriter))
-        {
-            writer.Formatting = Formatting.Indented;
-            writer.Indentation = size;
-            writer.IndentChar = indentChar;
-
-            Newtonsoft.Json.JsonSerializer serializer = new();
-            serializer.Serialize(writer, value, typeof(T));
-        }
-
-        return stringWriter.ToString();
-    }
+    public static string SerializeWithIndentation<T>(T value) =>
+        JsonSerializer.Serialize(value, new JsonSerializerOptions { WriteIndented = true });
 
     public static void DumpJson()
     {
@@ -977,7 +960,7 @@ internal static class FileLoader
 
         File.WriteAllText(
             Path.Combine(dumpDir, "tips_iz.json"),
-            System.Text.Json.JsonSerializer.Serialize(
+            JsonSerializer.Serialize(
                 izLevelDataDump,
                 new JsonSerializerOptions
                 {
@@ -992,7 +975,7 @@ internal static class FileLoader
 
         File.WriteAllText(
             Path.Combine(dumpDir, "tips_fs.json"),
-            System.Text.Json.JsonSerializer.Serialize(
+            JsonSerializer.Serialize(
                 fusionShowcaseDataDump,
                 new JsonSerializerOptions
                 {
@@ -1007,7 +990,7 @@ internal static class FileLoader
 
         File.WriteAllText(
             Path.Combine(dumpDir, "DetailStrings.json"),
-            System.Text.Json.JsonSerializer.Serialize(
+            JsonSerializer.Serialize(
                 detailStrings,
                 new JsonSerializerOptions
                 {
@@ -1078,7 +1061,7 @@ internal static class FileLoader
             File.WriteAllText(jsonFile, "{}"); // Initialize empty JSON object
 
         var json = File.ReadAllText(jsonFile);
-        var untranslatedStrings = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(json);
+        var untranslatedStrings = JsonSerializer.Deserialize<Dictionary<string, string>>(json);
 
         if (!untranslatedStrings.TryAdd(text, text))
             return;
@@ -1089,7 +1072,7 @@ internal static class FileLoader
             WriteIndented = true,
         };
 
-        File.WriteAllText(jsonFile, System.Text.Json.JsonSerializer.Serialize(untranslatedStrings, options));
+        File.WriteAllText(jsonFile, JsonSerializer.Serialize(untranslatedStrings, options));
     }
 
     internal static void LoadLanguage()

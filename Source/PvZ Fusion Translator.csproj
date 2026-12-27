@@ -45,7 +45,6 @@
 		<EmbeddedResource Remove="Storage_Textures/**" />
         <AdditionalFiles Include="../Paths.local.props*"/>
 		<EmbeddedResource Remove="Translation Files/**" />
-	    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 	</ItemGroup>
 	<ItemGroup Condition="'$(Configuration)' == 'BepInEx'">
 		<Reference Include="$(BepInExGamePath)/BepInEx/core/*.dll"/>
@@ -70,11 +69,11 @@
         <Error Condition="'$(Configuration)' == 'MelonLoader' and '$(MelonLoaderGamePath)' == ''" Text="Game path for MelonLoader missing. Copy the template Paths.local.props.template and rename it to Paths.local.props and fill each tag with the respective directories on your local system."/>
     </Target>
     <Target Name="CopyToBepInEx" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'BepInEx'">
-        <Exec Command="$(CopyCommand) &quot;$(OutDir)$(AssemblyName).dll&quot; &quot;$(BepInExGamePath)/BepInEx/plugins/$(AssemblyName).dll&quot;"/>
-        <Exec Command="$(CopyCommand) &quot;$(OutDir)$(AssemblyName).pdb&quot; &quot;$(BepInExGamePath)/BepInEx/plugins/$(AssemblyName).pdb&quot;" IgnoreExitCode="true"/>
+        <Exec Command="$(CopyCommand) &quot;$(OutDir)/$(AssemblyName).dll&quot; &quot;$(BepInExGamePath)/BepInEx/plugins/$(AssemblyName).dll&quot;"/>
+        <Exec Command="$(CopyCommand) &quot;$(OutDir)/$(AssemblyName).pdb&quot; &quot;$(BepInExGamePath)/BepInEx/plugins/$(AssemblyName).pdb&quot;" IgnoreExitCode="true"/>
     </Target>
     <Target Name="CopyToMelonLoader" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'MelonLoader'">
-        <Exec Command="$(CopyCommand) &quot;$(OutDir)$(AssemblyName).dll&quot; &quot;$(MelonLoaderGamePath)/Mods/$(AssemblyName).dll&quot;"/>
-        <Exec Command="$(CopyCommand) &quot;$(OutDir)$(AssemblyName).pdb&quot; &quot;$(MelonLoaderGamePath)/Mods/$(AssemblyName).pdb&quot;" IgnoreExitCode="true"/>
+        <Exec Command="$(CopyCommand) &quot;$(OutDir)/$(AssemblyName).dll&quot; &quot;$(MelonLoaderGamePath)/Mods/$(AssemblyName).dll&quot;"/>
+        <Exec Command="$(CopyCommand) &quot;$(OutDir)/$(AssemblyName).pdb&quot; &quot;$(MelonLoaderGamePath)/Mods/$(AssemblyName).pdb&quot;" IgnoreExitCode="true"/>
     </Target>
 </Project>
