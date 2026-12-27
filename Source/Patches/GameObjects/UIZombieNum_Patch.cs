@@ -21,8 +21,9 @@ public static class UIZombieNum_Patch
             fontAsset = FontStore.LoadTMPFont();
 
             __instance.t.text = string.Format(
-                StringStore.PatchesStore["Zombies"]["Spanish"] + " {0}",
-                Board.Instance.enermyCount
+                "{1} {0}",
+                Board.Instance.enermyCount,
+                StringStore.PatchesStore["Zombies"]["Spanish"]
             );
         }
 

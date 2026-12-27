@@ -140,7 +140,7 @@ public static class StringStore
                 var groupCount = match.Groups.Count;
 
                 if (isLog)
-                    Log.LogDebug("Text found in translationStringRegex {0}: {1}", match, groupCount);
+                    Log.LogDebug($"Text found in translationStringRegex {match}: {groupCount}");
 
                 // List to hold formatted dynamic parts
                 List<string> dynamicParts = [];
@@ -167,7 +167,7 @@ public static class StringStore
                 var groupCount = match.Groups.Count;
 
                 if (isLog)
-                    Log.LogDebug("Text found in customLevelStringRegex {0}: {1}", match, groupCount);
+                    Log.LogDebug($"Text found in customLevelStringRegex {match}: {groupCount}");
 
                 // List to hold formatted dynamic parts
                 List<string> dynamicParts = [];
@@ -306,7 +306,7 @@ public static class StringStore
                 var groupCount = match.Groups.Count;
 
                 if (isLog)
-                    Log.LogDebug("Text found in translationStringRegex {0}: {1}", match, groupCount);
+                    Log.LogDebug($"Text found in translationStringRegex {match}: {groupCount}");
 
                 // List to hold formatted dynamic parts
                 List<string> dynamicParts = [];
@@ -332,7 +332,7 @@ public static class StringStore
                 var groupCount = match.Groups.Count;
 
                 if (isLog)
-                    Log.LogDebug("Text found in customLevelRegex {0}: {1}", match, groupCount);
+                    Log.LogDebug($"Text found in customLevelRegex {match}: {groupCount}");
 
                 // List to hold formatted dynamic parts
                 List<string> dynamicParts = [];
@@ -607,7 +607,7 @@ public static class StringStore
     public static void LogAll()
     {
         Log.LogInfo("Logging all StringStore entries.");
-        Log.LogInfo("Regex Entries: {0}", TranslationStringRegex.Count);
-        Log.LogInfo("String Entries: {0}", TranslationString.Count);
+        Log.LogInfo($"Regex Entries: {TranslationStringRegex.Count}");
+        Log.LogInfo($"String Entries: {TranslationString.Count}");
     }
 }
