@@ -65,13 +65,13 @@ public class Core : BasePlugin
         if (ModFeatures.IsMultiLanguage)
             FileLoader.LoadLanguage();
 
+        MonoInstance = AddComponent<UnityCoroutineHelper>();
         _replaceTextureRoutine = Coroutine(TextureStore.ReplaceTexturesCoroutine());
         TextureStore.Init();
         StringStore.Init();
         AudioStore.Init();
         FontStore.Init();
         Utils.RegisterPlantIndices();
-        MonoInstance = AddComponent<UnityCoroutineHelper>();
         HarmonyLib.Harmony.CreateAndPatchAll(System.Reflection.Assembly.GetExecutingAssembly());
         IsInitialized = true;
     }
