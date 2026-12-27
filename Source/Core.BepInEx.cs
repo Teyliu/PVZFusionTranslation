@@ -2,7 +2,6 @@
 global using AlmanacData;
 global using BepInEx;
 global using BepInEx.Configuration;
-global using BepInEx.Logging;
 global using BepInEx.Unity.IL2CPP;
 global using BepInEx.Unity.IL2CPP.Utils;
 global using Core;
@@ -49,8 +48,6 @@ public class Core : BasePlugin
 
     public ConfigEntry<string> ConfigLanguage;
 
-    public new static ManualLogSource Log { get; private set; }
-
     private Coroutine _replaceTextureRoutine;
 
     private static DateTime? s_dtStartToast;
@@ -73,7 +70,6 @@ public class Core : BasePlugin
         StringStore.Init();
         AudioStore.Init();
         FontStore.Init();
-        Log = base.Log;
         Utils.RegisterPlantIndices();
         MonoInstance = AddComponent<UnityCoroutineHelper>();
         HarmonyLib.Harmony.CreateAndPatchAll(System.Reflection.Assembly.GetExecutingAssembly());
