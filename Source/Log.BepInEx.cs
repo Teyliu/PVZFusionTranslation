@@ -39,7 +39,7 @@ internal static partial class Log
             return;
         }
 
-        while (s_backlog.TryDequeue(out var tup))
+        while (s_backlog is { } backlog && backlog.TryDequeue(out var tup))
             Do(tup.Text, tup.Level);
 
         // Lets GC remove queue, negligibly saving on memory.
