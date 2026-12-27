@@ -26,7 +26,7 @@ using PvZ_Fusion_Translator.Patches.Modes.Super_Editor;
 
 namespace PvZ_Fusion_Translator;
 #pragma warning disable CA1822 // ReSharper disable once ClassNeverInstantiated.Global
-[BepInPlugin("PVZFusionTranslator_BepInEx", "PvZ Fusion Translator", "3.1.1"), BepInProcess("PlantsVsZombiesRH.exe")]
+[BepInPlugin("PVZFusionTranslator_BepInEx", "PvZ Fusion Translator", "4.2"), BepInProcess("PlantsVsZombiesRH.exe")]
 public class Core : BasePlugin
 {
     public sealed class UnityCoroutineHelper : MonoBehaviour
