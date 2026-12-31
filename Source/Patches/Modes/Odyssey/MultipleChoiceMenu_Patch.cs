@@ -8,7 +8,7 @@ public static class MultipleChoiceMenu_Patch
 {
     public static TMP_FontAsset FontAsset => FontStore.LoadTMPFont(Utils.Language.ToString());
 
-    [HarmonyPatch(nameof(MultipleChoiceMenu.Awake)), HarmonyPatch(nameof(MultipleChoiceMenu.Cancel)),
+    [HarmonyPatch(nameof(MultipleChoiceMenu.Awake)), HarmonyPatch(nameof(MultipleChoiceMenu.SetCancelable)),
      HarmonyPatch(nameof(MultipleChoiceMenu.Refresh)), HarmonyPatch(nameof(MultipleChoiceMenu.TurnPage)),
      HarmonyPatch(nameof(MultipleChoiceMenu.UpdateWindow)), HarmonyPostfix]
     public static void Awake(MultipleChoiceMenu __instance)

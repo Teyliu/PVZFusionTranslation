@@ -25,7 +25,7 @@ public static class AlmanacBuffMenu_Patch
         Post_OnCardClick(__instance);
     }
 
-    [HarmonyPatch(nameof(AlmanacBuffMenu.SetAllCards)), HarmonyPatch(nameof(AlmanacBuffMenu.Start)),
+    [HarmonyPatch(nameof(AlmanacBuffMenu.InitCards)), HarmonyPatch(nameof(AlmanacBuffMenu.Start)),
      HarmonyPatch(nameof(AlmanacBuffMenu.InitMenu)), HarmonyPostfix]
     public static void Post_SetAllCards(AlmanacBuffMenu __instance)
     {
